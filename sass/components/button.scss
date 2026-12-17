@@ -1,47 +1,163 @@
 @use '../util' as *;
 
 .btn {
+  // Button Defaults
+  --btn-background-color: transparent;
+  --btn-text-color: var(--bs-black);
+  --btn-border-color: transparent;
+  --btn-border-radius: #{rem(4)};
+  --btn-padding-block: 0;
+  --btn-padding-inline: #{rem(15)};
+  --btn-block-size: #{rem(50)};
+
+  // Button Hover
+  --btn-hover-background-color: transparent;
+  --btn-hover-text-color: var(--bs-black);
+  --btn-hover-border-color: transparent;
+
+  // Button active
+  --btn-active-background-color: transparent;
+  --btn-active-text-color: var(--bs-black);
+  --btn-active-border-color: transparent;
+
+  // all: revert;
+
+  user-select: none;
   cursor: pointer;
   display: inline-flex;
   gap: rem(8);
   align-items: center;
   justify-content: center;
-  border: rem(2) solid var(--bs-btn-border-color, transparent);
-  background: var(--bs-btn-bg, transparent);
-  color: var(--bs-btn-color, var(--bs-black));
-  padding: 0 rem(15);
-  block-size: rem(50);
+  border: rem(2) solid var(--btn-border-color);
+  background: var(--btn-background-color);
+  color: var(--btn-text-color);
+  padding: var(--btn-padding-block) var(--btn-padding-inline);
+  block-size: var(--btn-block-size);
   text-decoration: none;
   font-size: inherit;
   font: inherit;
-  border-radius: rem(4);
+  border-radius: var(--btn-border-radius);
   line-height: 1;
   transition: var(--transition);
 
   @include breakpoint(medium) {
-    block-size: rem(40);
+    --btn-block-size: #{rem(40)};
     border-width: rem(1);
   }
 
-  &:hover {
-    background-color: var(--bs-btn-hover-bg);
-    border-color: var(--bs-btn-hover-border-color);
-    color: var(--bs-btn-hover-color);
+  &:focus {
+    color: var(--btn-hover-text-color);
   }
 
-  &:active,
-  &:focus,
+  &:hover,
   &:focus-visible {
-    --bs-btn-color: var(--bs-black);
+    background-color: var(--btn-hover-background-color);
+    border-color: var(--btn-hover-border-color);
+    color: var(--btn-hover-text-color);
+  }
+
+  &.btn-check:checked + .btn,
+  &:not(.btn-check) + .btn:active,
+  &.btn:first-child:active,
+  &.btn.active,
+  &.btn.show {
+    background-color: var(--btn-active-background-color);
+    border-color: var(--btn-active-border-color);
+    color: var(--btn-active-text-color);
   }
 
   &-primary {
-    --bs-btn-bg: var(--bs-primary);
-    --bs-btn-border-color: hsl(from var(--bs-primary) h s 35%);
-    --bs-btn-color: var(--bs-white);
-    // --bs-btn-color: contrast-colo(var(--bs-primary));
+    --btn-background-color: var(--bs-primary);
+    --btn-text-color: var(--bs-white);
+    // hover
+    --btn-hover-background-color: hsl(from var(--bs-primary) h s 32%);
+    --btn-hover-border-color: hsl(from var(--bs-primary) h s 25%);
+    --btn-hover-text-color: var(--bs-white);
+    // active
+    --btn-active-background-color: hsl(from var(--bs-primary) h s 32%);
+    --btn-active-border-color: hsl(from var(--bs-primary) h s 25%);
+    --btn-active-text-color: var(--bs-white);
+  }
 
-    --bs-btn-hover-bg: hsl(from var(--bs-primary) h s 33%);
-    --bs-btn-hover-border-color: hsl(from var(--bs-primary) h s 29%);
+  &-secondary {
+    --btn-background-color: var(--bs-secondary);
+    --btn-text-color: var(--bs-white);
+    // hover
+    --btn-hover-background-color: hsl(from var(--bs-secondary) h s 32%);
+    --btn-hover-border-color: hsl(from var(--bs-secondary) h s 25%);
+    --btn-hover-text-color: var(--bs-white);
+    // active
+    --btn-active-background-color: hsl(from var(--bs-secondary) h s 32%);
+    --btn-active-border-color: hsl(from var(--bs-secondary) h s 25%);
+    --btn-active-text-color: var(--bs-white);
+  }
+
+  &-success {
+    --btn-background-color: var(--bs-success);
+    --btn-text-color: var(--bs-white);
+    // hover
+    --btn-hover-background-color: hsl(from var(--bs-success) h s 32%);
+    --btn-hover-border-color: hsl(from var(--bs-success) h s 25%);
+    --btn-hover-text-color: var(--bs-white);
+  }
+
+  &-danger {
+    --btn-background-color: var(--bs-danger);
+    --btn-text-color: var(--bs-white);
+    // hover
+    --btn-hover-background-color: hsl(from var(--bs-danger) h s 32%);
+    --btn-hover-border-color: hsl(from var(--bs-danger) h s 25%);
+    --btn-hover-text-color: var(--bs-white);
+  }
+
+  &-warning {
+    --btn-background-color: var(--bs-warning);
+    --btn-text-color: var(--bs-black);
+    // hover
+    --btn-hover-background-color: hsl(from var(--bs-warning) h s 32%);
+    --btn-hover-border-color: hsl(from var(--bs-warning) h s 25%);
+    --btn-hover-text-color: var(--bs-black);
+  }
+
+  &-info {
+    --btn-background-color: var(--bs-info);
+    --btn-text-color: var(--bs-black);
+    // hover
+    --btn-hover-background-color: hsl(from var(--bs-info) h s 32%);
+    --btn-hover-border-color: hsl(from var(--bs-info) h s 25%);
+    --btn-hover-text-color: var(--bs-black);
+  }
+}
+
+@property --gradient-button-fill {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: white;
+}
+
+.button {
+  display: inline-flex;
+  border-radius: 12px;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 0.5em 1.5em;
+  color: black;
+  font-weight: 500;
+  transition: --gradient-button-fill 250ms;
+
+  border: 4px solid transparent;
+  background:
+    linear-gradient(var(--gradient-button-fill) 0 0) padding-box,
+    linear-gradient(
+      45deg,
+      rgba(131, 58, 180, 1) 0%,
+      rgba(253, 29, 29, 1) 50%,
+      rgba(252, 176, 69, 1) 100%
+    );
+
+  &:hover,
+  &:focus-visible {
+    color: white;
+    --gradient-button-fill: transparent;
   }
 }

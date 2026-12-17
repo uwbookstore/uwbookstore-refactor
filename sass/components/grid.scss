@@ -41,6 +41,12 @@
 
 img.full-width {
   inline-size: 100%;
-  max-block-size: 45vh;
+  max-block-size: 65vh;
   object-fit: cover;
+
+  mask:
+    radial-gradient(30px at 75% 100%, #0000 98%, #000) 50% calc(100% - 30px) /
+      120px 100% repeat-x,
+    radial-gradient(30px at 25% 50%, #000 99%, #0000 101%) bottom/120px 60px
+      repeat-x;
 }

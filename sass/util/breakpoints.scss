@@ -12,7 +12,7 @@ $breakpoints: (
 );
 
 @mixin breakpoint($size) {
-  @media (min-width: map.get($breakpoints, $size)) {
+  @media (width >= map.get($breakpoints, $size)) {
     @content;
   }
 }
