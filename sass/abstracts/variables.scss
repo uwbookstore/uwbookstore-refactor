@@ -1,0 +1,59 @@
+@use '../util' as *;
+
+:root {
+  interpolate-size: allow-keywords;
+
+  --bs-navbar-toggler-icon-bg: url(
+    data:image/svg + xml,
+    %3csvgxmlns='http://www.w3.org/2000/svg'viewBox='0 0 30 30'%3e%3cpathstroke='rgba%28255, 255, 255, 0.55%29'stroke-linecap='round'stroke-miterlimit='10'stroke-width='2'd='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e
+  );
+
+  // Colors
+  --bs-secondary: #4d4d4d;
+  --bs-warning: #ffae00;
+  --bs-success: #5cb85c;
+
+  --bs-primary: #c5050c;
+  --bs-secondary: #777777;
+  --clr-off-white: #fefefe;
+  --clr-disabled: #727272;
+  --bs-primary-rgb: 197, 5, 12;
+  --bs-secondary-rgb: 119, 119, 119;
+  --ikea-blue: #1967b2;
+  --clr-apl-silver: #c0c0c0; // Apple Silver
+  --clr-nav-hover: #ac040a;
+
+  // Footer gradient
+  --clr-gradient-end: #9a060a;
+  --clr-gradient-start: #c73439;
+  --color-text: var(--bs-black);
+  --color-bg: var(--bs-white);
+  --primary-title: var(--bs-primary);
+
+  // Transition
+  --transition: all 0.3s ease-in-out;
+
+  @media (prefers-reduced-motion: reduce) {
+    --transition: none;
+  }
+
+  // Font-families
+  --bs-font-sans-serif: 'Red Hat Text', Helvetica, Arial, sans-serif;
+  --bs-font-monospace: 'Red Hat Mono', Monaco, monospace;
+  --ff-serif: 'Libre Baskerville', Cambria, Cochin, Georgia, serif;
+  --ff-script: 'Dancing Script', cursive, serif;
+
+  // Font sizes
+  // progress() for fluid typography
+  --fluid-vmin: #{rem(500)};
+  --fluid-vmax: #{rem(1000)};
+
+  --fluid: progress(100vw, var(--fluid-vmin), var(--fluid-vmax));
+  // --fluid: clamp(
+  //   0,
+  //   tan(
+  //     atan2(100vw - var(--fluid-vmin), var(--fluid-vmax) - var(--fluid-vmin))
+  //   ),
+  //   1
+  // );
+}

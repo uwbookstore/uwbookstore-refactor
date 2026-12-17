@@ -1,0 +1,61 @@
+@use 'sass:map';
+@use '../util' as *;
+
+html {
+  font-style: normal;
+  font-weight: normal;
+}
+
+body {
+  // font-size: var(--fs-500);
+  font-family: var(--bs-font-sans-serif);
+  font-weight: 400;
+
+  // @include breakpoint(medium) {
+  //   font-size: var(--fs-400);
+  // }
+}
+
+// prettier-ignore
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  margin: 0;
+}
+
+// calculations, don't touch
+:is(h1, h2, h3, h4, h5, h6, p) {
+  font-size: calc(
+    var(--font-size-min) + var(--fluid) *
+      (var(--font-size-max) - var(--font-size-min))
+  );
+}
+
+h1 {
+  --font-size-min: 2rem;
+  --font-size-max: 3rem;
+}
+h2 {
+  --font-size-min: 1.75rem;
+  --font-size-max: 2.5rem;
+}
+h3 {
+  --font-size-min: 1.5rem;
+  --font-size-max: 2rem;
+}
+h4 {
+  --font-size-min: 1.25rem;
+  --font-size-max: 1.5rem;
+}
+h5 {
+  --font-size-min: 1.1rem;
+  --font-size-max: 1.25rem;
+}
+
+p {
+  --font-size-min: #{rem(16)};
+  --font-size-max: #{rem(19)};
+}
+
+.flow > * + * {
+  margin-block-start: rem(16);
+}
