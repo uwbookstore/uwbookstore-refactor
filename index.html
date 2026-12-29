@@ -23,16 +23,18 @@
 </head>
 
 <body>
-  <header style="display: grid; grid-template-columns: repeat(2, 1fr);">
+  <header class="header__primary">
     <a class="logo" href="https://www.uwbookstore.com/home">
       <img src="https://i.univbkstr.com/img/logos/ubsLogo.webp" alt="">
       <span class="sr-only">University Book Store</span>
     </a>
     <div class="nav-icons">
-      <i class="fa fa-search" aria-hidden="true"></i>
-      <i class="fa fa-map-marker" aria-hidden="true"></i>
-      <i class="fa fa-user" aria-hidden="true"></i>
-      <i class="fa fa-shopping-cart" aria-hidden="true"></i>
+      <ul>
+        <li><i class="fa fa-search" aria-hidden="true"></i></li>
+        <li><i class="fa fa-map-marker" aria-hidden="true"></i></li>
+        <li><i class="fa fa-user" aria-hidden="true"></i></li>
+        <li><i class="fa fa-shopping-cart" aria-hidden="true"></i></li>
+      </ul>
     </div>
   </header>
 
@@ -47,7 +49,7 @@
     </div>
 
     <h2>Buttons</h2>
-    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: balance; gap: 20px;">
+    <div>
       <!-- <button class="button">Click Me</button> -->
       <!-- https://www.youtube.com/watch?v=bssZTv3BgkE -->
       <button type="button" class="btn btn-primary">Primary</button>

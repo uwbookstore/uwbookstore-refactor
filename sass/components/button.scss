@@ -9,6 +9,7 @@
   --btn-padding-block: 0;
   --btn-padding-inline: #{rem(15)};
   --btn-block-size: #{rem(50)};
+  --btn-inline-size: 100%;
 
   // Button Hover
   --btn-hover-background-color: transparent;
@@ -24,10 +25,11 @@
 
   user-select: none;
   cursor: pointer;
-  display: inline-flex;
+  display: flex;
   gap: rem(8);
   align-items: center;
   justify-content: center;
+  inline-size: var(--btn-inline-size);
   border: rem(2) solid var(--btn-border-color);
   background: var(--btn-background-color);
   color: var(--btn-text-color);
@@ -39,6 +41,11 @@
   border-radius: var(--btn-border-radius);
   line-height: 1;
   transition: var(--transition);
+
+  @include breakpoint(small) {
+    --btn-inline-size: auto;
+    display: inline-flex;
+  }
 
   @include breakpoint(medium) {
     --btn-block-size: #{rem(40)};
