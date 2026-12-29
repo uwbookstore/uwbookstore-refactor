@@ -3,7 +3,7 @@
 .btn {
   // Button Defaults
   --btn-background-color: transparent;
-  --btn-text-color: var(--bs-white);
+  --btn-text-color: var(--clr-white);
   --btn-border-color: transparent;
   --btn-border-radius: #{rem(4)};
   --btn-padding-block: 0;
@@ -13,12 +13,12 @@
 
   // Button Hover
   --btn-hover-background-color: transparent;
-  --btn-hover-text-color: var(--bs-white);
+  --btn-hover-text-color: var(--clr-white);
   --btn-hover-border-color: transparent;
 
   // Button active
   --btn-active-background-color: transparent;
-  --btn-active-text-color: var(--bs-white);
+  --btn-active-text-color: var(--clr-white);
   --btn-active-border-color: transparent;
 
   // all: revert;
@@ -69,71 +69,71 @@
   }
 
   &-primary {
-    --btn-background-color: var(--bs-primary);
+    --btn-background-color: var(--clr-primary);
     // hover
-    --btn-hover-background-color: hsl(from var(--bs-primary) h s 32%);
-    --btn-hover-border-color: hsl(from var(--bs-primary) h s 25%);
+    --btn-hover-background-color: hsl(from var(--clr-primary) h s 32%);
+    --btn-hover-border-color: hsl(from var(--clr-primary) h s 25%);
     // active
-    --btn-active-background-color: hsl(from var(--bs-primary) h s 29%);
-    --btn-active-border-color: hsl(from var(--bs-primary) h s 22%);
+    --btn-active-background-color: hsl(from var(--clr-primary) h s 29%);
+    --btn-active-border-color: hsl(from var(--clr-primary) h s 22%);
   }
 
   &-secondary {
-    --btn-background-color: var(--bs-secondary);
+    --btn-background-color: var(--clr-secondary);
     // hover
-    --btn-hover-background-color: hsl(from var(--bs-secondary) h s 32%);
-    --btn-hover-border-color: hsl(from var(--bs-secondary) h s 25%);
+    --btn-hover-background-color: hsl(from var(--clr-secondary) h s 32%);
+    --btn-hover-border-color: hsl(from var(--clr-secondary) h s 25%);
     // active
-    --btn-active-background-color: hsl(from var(--bs-secondary) h s 29%);
-    --btn-active-border-color: hsl(from var(--bs-secondary) h s 22%);
+    --btn-active-background-color: hsl(from var(--clr-secondary) h s 29%);
+    --btn-active-border-color: hsl(from var(--clr-secondary) h s 22%);
   }
 
   &-success {
-    --btn-background-color: var(--bs-success);
-    --btn-text-color: var(--bs-white);
+    --btn-background-color: var(--clr-success);
+    --btn-text-color: var(--clr-white);
     // hover
-    --btn-hover-background-color: hsl(from var(--bs-success) h s 26%);
-    --btn-hover-border-color: hsl(from var(--bs-success) h s 21%);
-    --btn-hover-text-color: var(--bs-white);
+    --btn-hover-background-color: hsl(from var(--clr-success) h s 26%);
+    --btn-hover-border-color: hsl(from var(--clr-success) h s 21%);
+    --btn-hover-text-color: var(--clr-white);
     // active
-    --btn-active-background-color: hsl(from var(--bs-success) h s 23%);
-    --btn-active-border-color: hsl(from var(--bs-success) h s 18%);
+    --btn-active-background-color: hsl(from var(--clr-success) h s 23%);
+    --btn-active-border-color: hsl(from var(--clr-success) h s 18%);
   }
 
   &-danger {
-    --btn-background-color: var(--bs-danger);
+    --btn-background-color: var(--clr-danger);
     // hover
-    --btn-hover-background-color: hsl(from var(--bs-danger) h s 45%);
-    --btn-hover-border-color: hsl(from var(--bs-danger) h s 39%);
+    --btn-hover-background-color: hsl(from var(--clr-danger) h s 45%);
+    --btn-hover-border-color: hsl(from var(--clr-danger) h s 39%);
     // active
-    --btn-active-background-color: hsl(from var(--bs-danger) h s 42%);
-    --btn-active-border-color: hsl(from var(--bs-danger) h s 36%);
+    --btn-active-background-color: hsl(from var(--clr-danger) h s 42%);
+    --btn-active-border-color: hsl(from var(--clr-danger) h s 36%);
   }
 
   &-warning {
-    --btn-background-color: var(--bs-warning);
-    --btn-text-color: var(--bs-black);
+    --btn-background-color: var(--clr-warning);
+    --btn-text-color: var(--clr-black);
     // hover
-    --btn-hover-background-color: hsl(from var(--bs-warning) h s 45%);
-    --btn-hover-border-color: hsl(from var(--bs-warning) h s 39%);
-    --btn-hover-text-color: var(--bs-black);
+    --btn-hover-background-color: hsl(from var(--clr-warning) h s 45%);
+    --btn-hover-border-color: hsl(from var(--clr-warning) h s 39%);
+    --btn-hover-text-color: var(--clr-black);
     // active
-    --btn-active-background-color: hsl(from var(--bs-warning) h s 42%);
-    --btn-active-border-color: hsl(from var(--bs-warning) h s 36%);
-    --btn-active-text-color: var(--bs-black);
+    --btn-active-background-color: hsl(from var(--clr-warning) h s 42%);
+    --btn-active-border-color: hsl(from var(--clr-warning) h s 36%);
+    --btn-active-text-color: var(--clr-black);
   }
 
   &-info {
-    --btn-background-color: var(--bs-info);
-    --btn-text-color: var(--bs-black);
+    --btn-background-color: var(--clr-info);
+    --btn-text-color: var(--clr-black);
     // hover
-    --btn-hover-background-color: hsl(from var(--bs-info) h s 45%);
-    --btn-hover-border-color: hsl(from var(--bs-info) h s 39%);
-    --btn-hover-text-color: var(--bs-black);
+    --btn-hover-background-color: hsl(from var(--clr-info) h s 45%);
+    --btn-hover-border-color: hsl(from var(--clr-info) h s 39%);
+    --btn-hover-text-color: var(--clr-black);
     // active
-    --btn-active-background-color: hsl(from var(--bs-info) h s 42%);
-    --btn-active-border-color: hsl(from var(--bs-info) h s 36%);
-    --btn-active-text-color: var(--bs-black);
+    --btn-active-background-color: hsl(from var(--clr-info) h s 42%);
+    --btn-active-border-color: hsl(from var(--clr-info) h s 36%);
+    --btn-active-text-color: var(--clr-black);
   }
 }
 
