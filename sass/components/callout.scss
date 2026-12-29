@@ -1,0 +1,46 @@
+@use '../util' as *;
+
+.callout {
+  --callout-surface: hsl(from var(--clr-black) h s l / 0.1);
+  --callout-text-color: hsl(from var(--clr-black) h s 25%);
+  --callout-border-color: hsl(from var(--clr-black) h s l / 0.15);
+  --callout-border-radius: #{rem(4)};
+
+  border-radius: var(--callout-border-radius);
+  background: var(--callout-surface);
+  color: var(--callout-text-color);
+  border: 1px solid var(--callout-border-color);
+
+  padding: rem(16);
+  font-weight: 500;
+  font-size: inherit;
+  line-height: 1.45;
+
+  &.fit-content {
+    inline-size: fit-content;
+  }
+
+  &-info {
+    --callout-surface: hsl(from var(--clr-info) h s 88%);
+    --callout-border-color: hsl(from var(--clr-info) h s l / 0.15);
+    --callout-text-color: hsl(from var(--clr-info) h s 28%);
+  }
+
+  &-success {
+    --callout-surface: hsl(from var(--clr-success) h s 88%);
+    --callout-border-color: hsl(from var(--clr-success) h s l / 0.15);
+    --callout-text-color: hsl(from var(--clr-success) h s 28%);
+  }
+
+  &-warning {
+    --callout-surface: hsl(from var(--clr-warning) h s 88%);
+    --callout-border-color: hsl(from var(--clr-warning) h s l / 0.15);
+    --callout-text-color: hsl(from var(--clr-warning) h s 22%);
+  }
+
+  &-danger {
+    --callout-surface: hsl(from var(--clr-danger) h s 88%);
+    --callout-border-color: hsl(from var(--clr-danger) h s l / 0.15);
+    --callout-text-color: hsl(from var(--clr-danger) h s 40%);
+  }
+}

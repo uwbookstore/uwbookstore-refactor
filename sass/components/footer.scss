@@ -1,0 +1,31 @@
+@use '../util' as *;
+
+.footer {
+  display: grid;
+  place-content: center;
+  position: relative;
+  padding: rem(60) rem(30);
+  background: var(--clr-primary);
+  color: var(--clr-white);
+  overflow: clip;
+
+  > * {
+    z-index: 1;
+  }
+
+  p {
+    font-size: rem(12);
+  }
+
+  &::after {
+    content: '';
+    background: hsl(from var(--clr-primary) h s 35%);
+    position: absolute;
+    block-size: 100%;
+    inline-size: rem(400);
+    top: 0;
+    right: rem(150);
+    transform: skew(135deg);
+    filter: blur(2px);
+  }
+}
