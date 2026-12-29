@@ -3,13 +3,15 @@
 .header {
   &__primary {
     display: grid;
-    padding: rem(10) rem(5);
+    padding: 0;
+    padding-block-start: rem(10);
     gap: rem(10);
     border-bottom: 1px solid lightgray;
   }
 }
 
 .nav-icons {
+  background: var(--bs-primary);
   ul {
     display: flex;
     align-items: center;
