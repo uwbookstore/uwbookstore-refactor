@@ -1,0 +1,26 @@
+@use '../util' as *;
+
+.header {
+  &__primary {
+    display: grid;
+    padding: rem(10) rem(5);
+    gap: rem(10);
+    border-bottom: 1px solid lightgray;
+  }
+}
+
+.nav-icons {
+  ul {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: rem(15);
+  }
+
+  i.fa {
+    font-size: rem(24);
+  }
+}
