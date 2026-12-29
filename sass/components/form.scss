@@ -1,0 +1,519 @@
+@use '../util' as *;
+// Checkboxes
+.s-cb input {
+  -moz-appearance: none;
+  -o-apperance: none;
+  -webkit-appearance: none;
+  background: none; /* ios */
+  border-radius: 4px;
+  border: 2px solid #666;
+  font-size: inherit;
+  height: 2em;
+  line-height: 1;
+  margin: 0.5em 0 0 0;
+  position: relative;
+  vertical-align: bottom;
+  width: 2em;
+}
+
+.s-cb input::before,
+.s-cb input::after {
+  content: '';
+  position: absolute;
+  transition: transform 0.2s ease-in-out;
+}
+
+.s-cb input::before,
+.s-cb input::after {
+  border-bottom: 3px solid rgba(34, 139, 236, 1);
+  border-right: 3px solid rgba(34, 139, 236, 1);
+  bottom: 0;
+  height: 1em;
+  margin: auto;
+  right: 0.5em;
+  top: -0.5em;
+  transform: rotate(45deg) scale(0);
+  width: 0.625em;
+}
+
+.s-cb input:checked {
+  border-color: #0d5192;
+  box-shadow: inset 0 0 20px 3px rgba(34, 139, 236, 0.05);
+}
+
+.s-cb input:checked::before {
+  transform: rotate(45deg) scale(1);
+}
+
+.s-cb input:focus {
+  box-shadow: 0 0 0 1px rgba(34, 139, 236, 1);
+  border: 2px solid rgba(34, 139, 236, 1);
+  outline: 1px dotted rgba(34, 139, 236, 1);
+  outline-offset: 3px;
+}
+
+.c-cb {
+  padding-inline-start: 2em;
+  position: relative;
+}
+
+[dir='rtl'] .c-cb {
+  padding-inline-start: 0;
+  padding-inline-end: 2em;
+}
+
+.c-cb > input[type='checkbox'] {
+  -moz-appearance: none;
+  -webkit-appearance: none;
+  appearance: none;
+  margin-inline-start: -2em;
+  margin-block-start: 0.75em;
+  opacity: 0.00001;
+  position: relative;
+  vertical-align: top;
+  z-index: 2;
+}
+
+[dir='rtl'] .c-cb > input[type='checkbox'] {
+  margin-inline-start: 0;
+  margin-inline-end: -2em;
+}
+
+/**
+ * Make sure the label is only as wide as the
+ * inner text requires it to be.
+ * The label should not be a block element
+ * or run 100% width of its container.
+ * Why would someone expect to click
+ * white space on the opposite side of the
+ * screen to have a checkbox checked?
+ */
+.c-cb > label {
+  display: inline-block;
+  padding: 0.75em 0.5em;
+  vertical-align: top;
+}
+/**
+ * Note, the :before pseudo-element is the new
+ * "bounds" or "box" of the checkbox.
+ * It must be the same height, width and
+ * position of the native checkbox element.
+ */
+.c-cb > label::before,
+.c-cb > input[type='checkbox'] {
+  block-size: 1.125em;
+  left: 0.125em;
+  inline-size: 1.125em;
+}
+
+[dir='rtl'] .c-cb > label::before,
+[dir='rtl'] .c-cb > input[type='checkbox'] {
+  left: auto;
+  right: 0.125em;
+}
+
+/**
+ * Base styles for use on both
+ * pseudo elements.
+ */
+.c-cb > label::before,
+.c-cb > label::after {
+  border: 1px solid;
+  content: ' ';
+  position: absolute;
+  transition:
+    border-color 0.2s ease-in-out,
+    box-shadow 0.2s ease-in-out,
+    transform 0.2s ease-in-out;
+}
+
+/**
+ * Styles for the custom box boundary.
+ */
+.c-cb > label::before {
+  border-color: #565656;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px #565656;
+  block-size: 1.125em;
+  left: 0.125em;
+  top: 0.825em;
+  inline-size: 1.125em;
+}
+
+[dir='rtl'] .c-cb > label::before {
+  left: auto;
+  right: 0.125em;
+}
+
+/**
+ * This recreates the "check" mark.
+ */
+.c-cb > label::after {
+  border: 0;
+  border-bottom: 4px solid #565656;
+  border-right: 4px solid #565656;
+  block-size: 0.825em;
+  left: 0.425em;
+  top: 0.825em;
+  transform-origin: center center;
+  transform: rotate(45deg) scale(0);
+  inline-size: 0.5em;
+}
+[dir='rtl'] .c-cb > label::after {
+  left: auto;
+  right: 0.425em;
+}
+
+/**
+ * ** Defining States **
+ */
+.c-cb > input:checked ~ label::before {
+  border-color: transparent;
+  box-shadow: 0 0 0 2px #0d5192;
+}
+
+.c-cb > input:focus ~ label::before {
+  border-color: transparent;
+  box-shadow: 0 0 0 2px #0d5192;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.c-cb > input:checked ~ label::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.c-cb > input:checked:focus ~ label::after {
+  border-color: #228bec;
+}
+
+.c-cb > input[disabled] ~ label {
+  opacity: 0.825;
+}
+
+/* placeholder design until a better required
+   design pattern can be created */
+.c-cb > input:invalid ~ label::before {
+  border-color: #f00;
+  box-shadow: 0 0 0 1px #f00;
+}
+
+.c-cb > input:invalid:focus ~ label::before {
+  box-shadow: 0 0 0 2px #f00;
+}
+
+.c-cb input:invalid ~ [aria-hidden='true'] {
+  color: #f00;
+}
+
+.c-cb input[required] ~ label .req-star {
+  display: inline-block;
+  position: relative;
+  right: -0.7em;
+  top: -1em;
+}
+
+[dir='rtl'] .c-cb input[required] ~ label .req-star {
+  left: -0.7em;
+  right: auto;
+}
+
+.c-cb input[required] ~ label .req-star::after,
+.c-cb input[required] ~ label .req-star::before {
+  border-left: 0.35em solid transparent;
+  border-right: 0.35em solid transparent;
+  content: ' ';
+  position: absolute;
+  right: 0;
+}
+
+[dir='rtl'] .c-cb input[required] ~ label .req-star::after,
+[dir='rtl'] .c-cb input[required] ~ label .req-star::before {
+  left: 0;
+  right: auto;
+}
+
+.c-cb input[required] ~ label .req-star::after {
+  border-bottom: 0.6em solid #f00;
+  top: -0.2em;
+}
+
+.c-cb input[required] ~ label .req-star::before {
+  border-top: 0.6em solid #f00;
+  top: 0;
+}
+
+/* when checked, ease up on the "error" feel to the indicator */
+.c-cb input[required]:checked + label .req-star::after {
+  border-bottom-color: rgba(34, 139, 236, 0.8);
+}
+
+.c-cb input[required]:checked + label .req-star::before {
+  border-top-color: rgba(34, 139, 236, 0.8);
+}
+
+/**
+ * 1. Remove webkit redesign of searches
+ *
+ * 2. Remove inner padding & search cancel button in Safari & Chrome on
+ *    OS X. Safari (but not Chrome) clips the cancel button when the
+ *    search input has padding (& `textfield` appearance).
+ */
+
+input[type='search'] {
+  appearance: none; /* 1 */
+}
+
+input[type='search']::-webkit-search-decoration,
+input[type='search']::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+/**
+ * Component Specific Styling
+ */
+.search-widget {
+  border: 1px solid #565656;
+  display: block;
+  padding-inline-end: 2.5em;
+  position: relative;
+}
+
+.search-widget svg {
+  display: block;
+}
+
+.search-widget > input[type='search'],
+.search-widget > input[type='text'] {
+  border: 0;
+  border-right: 1px solid #565656;
+  padding: 0.5em;
+  width: 100%;
+}
+
+.search-widget > [type='submit'] {
+  background: #eee;
+  border: 0;
+  bottom: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 2.5em;
+  padding: rem(1) rem(6);
+}
+
+.search-widget > input[type='search']:focus,
+.search-widget > input[type='text']:focus,
+.search-widget > [type='submit']:not([disabled]):hover,
+.search-widget > [type='submit']:focus {
+  box-shadow: inset 0 0 0 1px #4184f3;
+  outline: 1px solid #4184f3;
+  outline-offset: 0;
+}
+
+.search-widget > input[type='search']:focus,
+.search-widget > input[type='text']:focus {
+  border-right-color: #4184f3;
+}
+
+.search-widget > [type='submit']:not([disabled]):hover,
+.search-widget > [type='submit']:focus {
+  background: #4184f3;
+}
+
+.search-widget > [type='submit']:focus svg,
+.search-widget > [type='submit']:not([disabled]):hover svg {
+  fill: var(--clr-white);
+}
+
+/**
+ * Disabled
+ */
+.search-widget > [type='search'][disabled],
+.search-widget > [type='text'][disabled],
+.search-widget > [type='submit'][disabled] {
+  background: #fafafa;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+@media screen and (-ms-high-contrast: active) {
+  .search-widget {
+    border: none;
+  }
+
+  .search-widget > input[type='search'],
+  .search-widget > input[type='text'] {
+    border: 1px solid;
+    border-right: 1px solid;
+    position: relative;
+  }
+
+  .search-widget > [type='submit'],
+  .search-widget > input[type='search']:focus,
+  .search-widget > input[type='text']:focus {
+    z-index: 4;
+  }
+
+  .search-widget > [type='submit']:focus {
+    border: 1px solid;
+  }
+
+  .search-widget svg {
+    fill: var(--clr-white);
+  }
+
+  .search-widget > [type='search'][disabled],
+  .search-widget > [type='text'][disabled],
+  .search-widget > [type='submit'][disabled] {
+    opacity: 0.5;
+  }
+}
+
+// Select
+/**
+ * Styles for the wrapping element and
+ * the custom down arrow / background
+ */
+.select {
+  background: #2a2a2a;
+  position: relative;
+}
+
+.select::after,
+.select::before {
+  bottom: 0;
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+}
+
+.select::before {
+  right: 0;
+  inline-size: 1.85em;
+}
+
+.select::after {
+  border-bottom: 2px solid var(--clr-white);
+  border-right: 2px solid var(--clr-white);
+  block-size: 0.5em;
+  margin: auto;
+  right: 0.75em;
+  transform-origin: center right;
+  transform: rotate(45deg);
+  inline-size: 0.5em;
+  z-index: 2;
+}
+
+.select:focus-within::before {
+  background-color: #015f9f;
+}
+
+/**
+ * Target only select elements that are
+ * child elements of the custom style.
+ * These styles could really mess up other
+ * selects that aren't within the parent wrapper.
+ */
+.select select {
+  -moz-appearance: none;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  border: 1px solid #000;
+  color: var(--clr-white);
+  line-height: none;
+  max-inline-size: 100%;
+  padding: 0.75em 2em 0.75em 0.75em;
+  inline-size: 100%;
+}
+
+/* .select select:focus-visible */
+.select select:-moz-focusring {
+  color: transparent;
+  text-shadow: 0 0 0 var(--clr-white);
+}
+
+.select select:focus {
+  border-color: #015f9f;
+  box-shadow:
+    inset 0 0 0 1px #015f9f,
+    0 0 0 2px #015f9f;
+  outline: none;
+}
+
+.select select:disabled {
+  color: rgba(255, 255, 255, 0.75);
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.select select:invalid {
+  background: darkred;
+}
+
+/* firefox will change the background of options to
+   match the select's background. */
+.select select:invalid option {
+  background: lightgray;
+}
+
+/**
+ * 1. remove background focus style from IE11 while keeping
+ *    focus style available on option elements
+ * 2. remove the default down arrow in IE/Edge
+ */
+.select select::-ms-value {
+  background: transparent; /* 1 */
+}
+
+.select select::-ms-expand {
+  display: none; /* 2 */
+}
+
+/**
+ * Child elements of the select
+ */
+.select select:focus option:not(:disabled),
+.select select:focus optgroup:not(:disabled) {
+  color: #111;
+  text-shadow: none;
+}
+
+.select option:disabled,
+.select optgroup:disabled {
+  color: rgba(50, 50, 50, 0.75);
+}
+
+/**
+ * Support for rtl text, explicit support for Arabic and Hebrew
+ * credit: https://twitter.com/aardrian/status/1075587790656675840
+ */
+[dir='rtl'] .select::before,
+:root:lang(ar) .select::before,
+:root:lang(iw) .select::before {
+  left: 0;
+  right: auto;
+}
+
+[dir='rtl'] .select::after,
+:root:lang(ar) .select::after,
+:root:lang(iw) .select::after {
+  left: 0.5em;
+  right: auto;
+}
+
+[dir='rtl'] .select select,
+:root:lang(ar) .select select,
+:root:lang(iw) .select select {
+  padding: 0.75em 0.75em 0.75em 2em;
+}
+
+fieldset {
+  padding-block: 0.35em 0.625em;
+  padding-inline: 0.75em;
+  min-inline-size: min-content;
+}
