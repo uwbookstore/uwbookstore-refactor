@@ -25,7 +25,7 @@
 
   user-select: none;
   cursor: pointer;
-  display: flex;
+  display: inline-flex;
   gap: rem(8);
   align-items: center;
   justify-content: center;
@@ -44,7 +44,6 @@
 
   @include breakpoint(small) {
     --btn-inline-size: auto;
-    display: inline-flex;
   }
 
   @include breakpoint(medium) {
