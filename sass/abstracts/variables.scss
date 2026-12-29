@@ -3,26 +3,26 @@
 :root {
   interpolate-size: allow-keywords;
 
-  --bs-navbar-toggler-icon-bg: url(
+  --navbar-toggler-icon-bg: url(
     data:image/svg + xml,
     %3csvgxmlns='http://www.w3.org/2000/svg'viewBox='0 0 30 30'%3e%3cpathstroke='rgba%28255, 255, 255, 0.55%29'stroke-linecap='round'stroke-miterlimit='10'stroke-width='2'd='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e
   );
 
   // Colors
 
-  --bs-warning: #ffae00;
-  --bs-danger: #dc3545;
-  // --bs-success: #5cb85c;
-  --bs-success: #198754;
-  --bs-info: #0dcaf0;
-  --bs-white: #fff;
+  --clr-warning: #ffae00;
+  --clr-danger: #dc3545;
+  --clr-success: #198754;
+  --clr-info: #0dcaf0;
+  --clr-white: #fff;
+  --clr-black: #000;
 
-  --bs-primary: #c5050c;
-  --bs-secondary: #777777;
+  --clr-primary: #c5050c;
+  --clr-secondary: #777777;
   --clr-off-white: #fefefe;
   --clr-disabled: #727272;
-  --bs-primary-rgb: 197, 5, 12;
-  --bs-secondary-rgb: 119, 119, 119;
+  --clr-primary-rgb: 197, 5, 12;
+  --clr-secondary-rgb: 119, 119, 119;
   --ikea-blue: #1967b2;
   --clr-apl-silver: #c0c0c0; // Apple Silver
   --clr-nav-hover: #ac040a;
@@ -30,9 +30,9 @@
   // Footer gradient
   --clr-gradient-end: #9a060a;
   --clr-gradient-start: #c73439;
-  --color-text: var(--bs-black);
-  --color-bg: var(--bs-white);
-  --primary-title: var(--bs-primary);
+  --color-text: var(--clr-black);
+  --color-bg: var(--clr-white);
+  --primary-title: var(--clr-primary);
 
   // Transition
   --transition: all 0.3s ease-in-out;
@@ -42,8 +42,8 @@
   }
 
   // Font-families
-  --bs-font-sans-serif: 'Red Hat Text', Helvetica, Arial, sans-serif;
-  --bs-font-monospace: 'Red Hat Mono', Monaco, monospace;
+  --clr-font-sans-serif: 'Red Hat Text', Helvetica, Arial, sans-serif;
+  --clr-font-monospace: 'Red Hat Mono', Monaco, monospace;
   --ff-serif: 'Libre Baskerville', Cambria, Cochin, Georgia, serif;
   --ff-script: 'Dancing Script', cursive, serif;
 
