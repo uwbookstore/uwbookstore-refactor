@@ -1,0 +1,75 @@
+@use '../util' as *;
+
+.section {
+  &__feature {
+    display: grid;
+
+    &:not(:first-child) {
+      margin-block-start: rem(40);
+    }
+
+    &-img {
+      img {
+        object-fit: contain;
+      }
+    }
+
+    &-body {
+      display: grid;
+      gap: rem(40);
+      place-content: center;
+      text-align: center;
+      padding-block: rem(60);
+      background: hsl(from var(--clr-primary) h s 93%);
+      text-wrap: balance;
+
+      h2 {
+        font-size: rem(18);
+        font-weight: 400;
+      }
+
+      h3 {
+        font-size: rem(35);
+      }
+
+      p {
+        font-size: rem(14);
+      }
+
+      // TODO: Move btn styling to button component
+      .btn {
+        color: currentColor;
+        border-bottom-color: #000;
+        max-inline-size: fit-content;
+        margin-inline: auto;
+        border-radius: 0;
+      }
+    }
+
+    @include breakpoint(small) {
+      grid-template-columns: repeat(2, 1fr);
+
+      &:not(:first-child) {
+        margin-block-start: rem(2);
+      }
+
+      &:nth-child(even) {
+        .section__feature-body {
+          order: -1;
+        }
+
+        .section__feature-img {
+          order: 1;
+        }
+      }
+    }
+
+    @include breakpoint(medium) {
+      grid-template-columns: repeat(3, 1fr);
+
+      &-body {
+        grid-column: span 2;
+      }
+    }
+  }
+}

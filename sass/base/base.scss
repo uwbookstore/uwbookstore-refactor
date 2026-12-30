@@ -19,9 +19,9 @@ body {
 body {
   position: relative;
 
-  & > * + * {
-    margin-block-start: rem(40);
-  }
+  // & > * + * {
+  //   margin-block-start: rem(40);
+  // }
 }
 
 .sr-only {
