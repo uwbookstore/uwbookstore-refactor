@@ -1,4 +1,443 @@
 @use '../util' as *;
+// Pill Radios
+/* parent container <fieldset> */
+.r-pill {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+/* radio groups need a legend */
+.r-pill legend {
+  display: block;
+  font-size: inherit;
+  font-weight: bold;
+  margin-block-end: 0.5em;
+  padding: 0;
+  inline-size: 100%;
+}
+/* 
+  Optional inner wrapper (<div>) to provide additional styling
+ */
+.r-pill__group {
+  background: #fafafa;
+  border: 1px solid #083851;
+  border-radius: 2em;
+  display: inline-block;
+  padding: 0.25em;
+}
+
+.r-pill__item {
+  display: inline-block;
+  position: relative;
+}
+
+.r-pill input {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background: none;
+  border: 2px solid;
+  block-size: 100%;
+  left: 0;
+  opacity: 0.00001;
+  position: absolute;
+  top: 0;
+  inline-size: 100%;
+  z-index: 2;
+}
+
+.r-pill__item label {
+  border-radius: 2em;
+  border: 2px solid transparent;
+  color: #083851;
+  display: block;
+  padding: 0.25em 0.75em;
+}
+
+.r-pill__item input:hover ~ label,
+.r-pill__item label:hover {
+  background: #e2f1fd;
+  border-color: #2196f3;
+}
+
+.r-pill[disabled] .r-pill__item input:checked + label:hover,
+.r-pill__item input:checked + label {
+  background: #2196f3;
+  color: var(--clr-white);
+}
+
+.r-pill__item label::after {
+  border: 2px solid;
+  border-color: rgba(0, 0, 0, 0);
+  border-radius: 2em;
+  bottom: 0;
+  content: '';
+  left: 0;
+  pointer-events: none; /* 1 */
+  position: absolute;
+  right: 0;
+  top: 0;
+  transition:
+    bottom 0.2s ease-in-out,
+    border-color 0.2s ease-in-out,
+    left 0.2s ease-in-out,
+    right 0.2s ease-in-out,
+    top 0.2s ease-in-out;
+  /*
+		1. Don't like pointer-events?
+			 then use z-index: -1;
+			 but we don't want this getting in the way
+			 of touch / mouse clicks.
+	*/
+}
+
+.r-pill__item input:focus ~ label::after {
+  border-color: #2196f3;
+  bottom: -0.25em;
+  left: -0.25em;
+  right: -0.25em;
+  top: -0.25em;
+}
+
+/**
+ * Disabled
+ */
+.r-pill[disabled],
+.r-pill__item input[disabled] + label {
+  opacity: 0.5;
+}
+
+.r-pill__item input[disabled] ~ label,
+.r-pill__item input[disabled] ~ label:hover,
+.r-pill[disabled] label:hover {
+  background: transparent;
+  border-color: transparent;
+  cursor: not-allowed;
+}
+
+/**
+ * Undo styling that makes these pills appear as
+ * if they are all checked in high contrast mode.
+ */
+@media screen and (-ms-high-contrast: active), (forced-colors: active) {
+  .r-pill__item label {
+    border: 0;
+    margin: 2px;
+  }
+
+  .r-pill__item input:checked + label {
+    border: 2px solid;
+    margin: 0;
+  }
+
+  .r-pill__item input:hover ~ label,
+  .r-pill__item label:hover {
+    text-decoration: underline;
+  }
+
+  .r-pill[disabled] .r-pill__item label:hover,
+  .r-pill[disabled] .r-pill__item input:hover ~ label {
+    text-decoration: none;
+  }
+}
+
+// Radio Rating
+.r-radios {
+  margin-bottom: 2em; /* demo style */
+  position: relative;
+}
+
+/**
+ * Visually hide radio buttons while still
+ * allowing them to receive keyboard focus.
+ */
+.r-radios input[type='radio'] {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  height: 2em;
+  opacity: 0.0001;
+  position: absolute;
+  top: auto;
+  width: 1.75em;
+  z-index: 2;
+}
+
+.r-radio {
+  color: #2a2a2a;
+  display: inline-block;
+  line-height: 1;
+  position: relative;
+  vertical-align: middle;
+}
+
+.r-radio svg {
+  display: block;
+  fill: #cdcdcd;
+  height: 2em;
+  transform: scale(0.625);
+  transition: transform 0.2s ease-in-out;
+  width: 1.75em;
+}
+
+.r-radio span {
+  background: #333;
+  border-radius: 3px;
+  color: #fff;
+  font-size: 0.25em;
+  left: 50%;
+  opacity: 0;
+  padding: 0.75em;
+  position: absolute;
+  text-align: center;
+  top: 90%;
+  transform: translateY(50%) translateX(-50%);
+  transition:
+    font-size 0.2s ease-in-out,
+    opacity 0.2s ease-in-out,
+    transform 0.2s ease-in-out;
+  white-space: nowrap;
+}
+
+.r-radio--none span {
+  width: 250%;
+}
+
+fieldset:not([disabled]) input:not([disabled]):hover + .r-radio span,
+.r-radio:hover span,
+input:focus + .r-radio span {
+  font-size: 0.75em;
+  opacity: 1;
+  transform: translateY(0%) translateX(-50%);
+}
+
+input:checked + .r-radio span {
+  background: #111;
+  border: 1px solid #ccac00;
+}
+
+/**
+ * Set any rating icon that appears
+ * in the DOM, AFTER the checked input
+ * as appearing unselected.
+ *
+ * If no input was checked by default,
+ * the first radio item will be auto
+ * selected, and that's the "none" option
+ */
+input:checked ~ .r-radio svg {
+  fill: #666;
+  transform: scale(0.625);
+}
+
+/**
+ * If the no-rating option isn't checked
+ * get it to look all unselected again
+ */
+input:not(:checked) ~ .r-radio--none svg {
+  fill: #666;
+  transform: scale(0.625);
+}
+
+/**
+ * The selectors that create the "selected"
+ * styling for the actual checked input,
+ * and the inputs previous to it in the DOM.
+ */
+.r-radio svg,
+input:checked + .r-radio svg {
+  fill: #e26718;
+  transform: scale(1);
+}
+
+/**
+ * Coloring for when the "no rating"
+ * selection is currently active
+ */
+input:checked + .r-radio--none svg {
+  fill: #66071f;
+}
+
+.r-radio--none span {
+  background: #66071f;
+}
+
+/**
+ * Disabled styling
+ */
+fieldset[disabled] > .r-radio svg {
+  fill: #ccc;
+  transform: scale(0.825);
+}
+
+fieldset[disabled] .r-radio:hover span,
+input[disabled] + .r-radio:hover span {
+  display: none;
+}
+
+input[disabled] + .r-radio:hover {
+  cursor: not-allowed;
+}
+
+input[disabled] + .r-radio svg {
+  fill: #ccc;
+  transform: scale(0.5);
+  opacity: 0.3;
+}
+
+/**
+ * hide floating label if user hits esc
+ */
+.hide-label + label span {
+  display: none;
+}
+
+// Visually Hidden Radio Buttons
+.c-radio {
+  position: relative;
+}
+
+/* visually hide the radio button,
+   and set it up to be positioned over
+   the styled radio button replacement
+*/
+.c-radio > input[type='radio'] {
+  -moz-appearance: none;
+  -webkit-appearance: none;
+  appearance: none;
+  background: none;
+  opacity: 0.00001;
+  z-index: 2;
+}
+
+.c-radio > label {
+  display: inline-block;
+  padding: 0.75em 0.5em 0.75em 2em;
+}
+
+.c-radio > input[type='radio'],
+.c-radio > label::before,
+.c-radio > label::after {
+  border: 1px solid;
+  block-size: 1.125em;
+  left: 0.125em;
+  position: absolute;
+  top: 0.825em;
+  inline-size: 1.125em;
+}
+.c-radio > input[type='radio'],
+.c-radio > label::before,
+.c-radio > label::after {
+  border-radius: 100%;
+  content: ' ';
+  transition:
+    border-color 0.2s ease-in-out,
+    box-shadow 0.2s ease-in-out;
+}
+
+.c-radio > label::after {
+  border-color: #565656;
+}
+
+.c-radio > label::before {
+  border-color: transparent;
+  box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+}
+
+.c-radio > input:checked ~ label::before {
+  border-color: transparent;
+  box-shadow: 0 0 0 2px #0d5192;
+}
+
+.c-radio > input:focus ~ label::before {
+  border-color: transparent;
+  box-shadow: 0 0 0 4px #228bec;
+}
+
+.c-radio > input:checked ~ label::after {
+  border-color: var(--clr-white);
+  border-width: 4px;
+  box-shadow: inset 0 0 0 5px #0d5192;
+}
+
+.c-radio > input[disabled] ~ label {
+  opacity: 0.5;
+}
+
+@media screen and (-ms-high-contrast: active), (forced-colors: active) {
+  .c-radio > input:checked ~ label::before {
+    background: window;
+    border: 6px solid buttonface;
+    box-shadow: none;
+  }
+
+  .c-radio input:focus + label {
+    outline: 2px solid;
+  }
+}
+
+// Radio Buttons
+.n-radio-label {
+  display: inline-block;
+  padding: 0.5em 0;
+}
+
+.n-radio {
+  -moz-appearance: none;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--clr-white);
+  border-radius: 100%;
+  border: 1px solid transparent;
+  box-shadow:
+    0 0 0 2px rgba(13, 81, 146, 1),
+    inset 0 0 0 0 rgba(13, 81, 146, 1);
+  display: inline-block;
+  block-size: 1.25em;
+  margin-inline-end: 0.25em;
+  transition:
+    border-color 0.2s ease-in-out,
+    box-shadow 0.2s ease-in-out;
+  vertical-align: text-bottom;
+  inline-size: 1.25em;
+}
+
+.n-radio:focus {
+  border-color: transparent;
+  box-shadow:
+    0 0 0 2px rgba(13, 81, 146, 1),
+    inset 0 0 0 0 rgba(13, 81, 146, 1);
+}
+
+.n-radio:checked {
+  border-color: var(--clr-white);
+  box-shadow:
+    0 0 0 2px rgba(34, 139, 236, 1),
+    inset 0 0 0 6px rgba(13, 81, 146, 1);
+}
+
+.n-radio:checked:focus {
+  box-shadow:
+    0 0 0 3px rgba(34, 139, 236, 1),
+    inset 0 0 0 3px rgba(13, 81, 146, 1);
+}
+
+.n-radio[disabled],
+.n-radio[disabled] + span {
+  opacity: 0.4;
+}
+
+@media screen and (-ms-high-contrast: active), (forced-colors: active) {
+  .n-radio:checked {
+    border: 6px solid;
+    box-shadow: none;
+  }
+  .n-radio-label:focus-within {
+    outline: 2px solid;
+    outline-offset: 2px;
+  }
+}
+
 // Checkboxes
 .s-cb input {
   -moz-appearance: none;
