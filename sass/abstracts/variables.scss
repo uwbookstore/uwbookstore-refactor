@@ -37,6 +37,12 @@
   // Transition
   --transition: all 0.3s ease-in-out;
 
+  @media (prefers-reduced-motion: no-preference) and (width >= 768px) {
+    @view-transition {
+      navigation: auto;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     --transition: none;
   }
