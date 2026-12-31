@@ -10,6 +10,11 @@
   }
 }
 
+.logo {
+  max-inline-size: fit-content;
+  margin-inline: auto;
+}
+
 .nav-icons {
   background: var(--clr-primary);
   ul {

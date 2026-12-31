@@ -1,0 +1,54 @@
+@font-face {
+  font-family: 'Red Hat Text';
+  src: url(../../fonts/RedHatText-VariableFont_wght.ttf) format('truetype');
+  font-weight: 300 400 500 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Red Hat Text';
+  src: url(../../fonts/RedHatText-Italic-VariableFont_wght.ttf);
+  font-weight: 300 400 500 600 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Red Hat Mono';
+  src: url(../../fonts/RedHatMono-VariableFont_wght.ttf) format('truetype');
+  font-weight: 300 400 500 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Red Hat Mono';
+  src: url(../../fonts/RedHatMono-Italic-VariableFont_wght.ttf);
+  font-weight: 300 400 500 600 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Libre Baskerville';
+  src: url(../../fonts/LibreBaskerville-VariableFont_wght.ttf);
+  font-weight: 400 500 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Libre Baskerville';
+  src: url(../../fonts/LibreBaskerville-Italic-VariableFont_wght.ttf);
+  font-weight: 400 500 600 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Dancing Script';
+  src: url(../../fonts/DancingScript-VariableFont_wght.ttf);
+  font-weight: 400 500 600 700;
+  font-display: swap;
+}

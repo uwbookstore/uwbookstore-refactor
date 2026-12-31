@@ -1,3 +1,51 @@
+@font-face {
+  font-family: "Red Hat Text";
+  src: url(../../fonts/RedHatText-VariableFont_wght.ttf) format("truetype");
+  font-weight: 300 400 500 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Red Hat Text";
+  src: url(../../fonts/RedHatText-Italic-VariableFont_wght.ttf);
+  font-weight: 300 400 500 600 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Red Hat Mono";
+  src: url(../../fonts/RedHatMono-VariableFont_wght.ttf) format("truetype");
+  font-weight: 300 400 500 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Red Hat Mono";
+  src: url(../../fonts/RedHatMono-Italic-VariableFont_wght.ttf);
+  font-weight: 300 400 500 600 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Baskerville";
+  src: url(../../fonts/LibreBaskerville-VariableFont_wght.ttf);
+  font-weight: 400 500 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Baskerville";
+  src: url(../../fonts/LibreBaskerville-Italic-VariableFont_wght.ttf);
+  font-weight: 400 500 600 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Dancing Script";
+  src: url(../../fonts/DancingScript-VariableFont_wght.ttf);
+  font-weight: 400 500 600 700;
+  font-display: swap;
+}
 /* CSS Demystified Reset | v0.2 */
 /* prevent layout shifts on short pages
    and long-term improvement for 100vw */
@@ -155,10 +203,10 @@ img {
   }
 }
 :root {
-  --clr-font-sans-serif: 'Red Hat Text', Helvetica, Arial, sans-serif;
-  --clr-font-monospace: 'Red Hat Mono', Monaco, monospace;
+  --ff-sans-serif: 'Red Hat Text', Helvetica, Arial, sans-serif;
+  --ff-mono: 'Red Hat Mono', Monaco, monospace;
   --ff-serif: 'Libre Baskerville', Cambria, Cochin, Georgia, serif;
-  --ff-script: 'Dancing Script', cursive, serif;
+  --ff-cursive: 'Dancing Script', cursive, serif;
   --fluid-vmin: 31.25rem;
   --fluid-vmax: 62.5rem;
   --fluid: progress(100vw, var(--fluid-vmin), var(--fluid-vmax));
@@ -211,7 +259,7 @@ html {
 }
 
 body {
-  font-family: var(--clr-font-sans-serif);
+  font-family: var(--ff-sans-serif);
   font-weight: 400;
 }
 
@@ -1611,6 +1659,11 @@ img.full-width {
   padding-block-start: 0.625rem;
   gap: 0.625rem;
   border-bottom: 1px solid lightgray;
+}
+
+.logo {
+  max-inline-size: fit-content;
+  margin-inline: auto;
 }
 
 .nav-icons {
