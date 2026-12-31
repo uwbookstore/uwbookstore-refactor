@@ -16,7 +16,96 @@
 </head>
 
 <body>
-  <header class="header__primary">
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="/" class="site-logo" aria-label="University Book Store">
+        <img src="/img/ubsLogo.webp" alt="">
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu">
+        <span class="sr-only">Open main menu</span>
+        <span class="menu-toggle__line"></span>
+        <span class="menu-toggle__line"></span>
+        <span class="menu-toggle__line"></span>
+      </button>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list" id="primary-menu">
+          <li>
+            <a href="/">Latest</a>
+          </li>
+
+          <li class="nav-item has-mega">
+            <button type="button" class="nav-button" aria-expanded="false" aria-controls="news-mega">
+              News
+            </button>
+
+            <div class="mega-menu" id="news-mega">
+              <div class="mega-grid">
+                <section>
+                  <h2>Top Stories</h2>
+                  <ul>
+                    <li><a href="/">World News</a></li>
+                    <li><a href="/">Politics</a></li>
+                    <li><a href="/">Business</a></li>
+                    <li><a href="/">Technology</a></li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h2>Local Coverage</h2>
+                  <ul>
+                    <li><a href="/">Madison</a></li>
+                    <li><a href="/">Wisconsin</a></li>
+                    <li><a href="/">Weather</a></li>
+                    <li><a href="/">Traffic</a></li>
+                  </ul>
+                </section>
+
+                <article class="featured-story">
+                  <span class="eyebrow">Featured</span>
+                  <h2>
+                    <a href="/">
+                      How fast-growing cities are changing local news
+                    </a>
+                  </h2>
+                  <p>A closer look at how regional publications cover growth, housing, and community impact.</p>
+                </article>
+
+              </div>
+            </div>
+          </li>
+
+          <li class="nav-item has-mega">
+            <button type="button" class="nav-button" aria-expanded="false" aria-controls="sections-mega">
+              Sections
+            </button>
+
+            <div class="mega-menu small-menu" id="sections-mega">
+              <div class="mega-grid mega-grid--compact">
+                <section>
+                  <h2>Explore</h2>
+                  <ul>
+                    <li><a href="/">Sports</a></li>
+                    <li><a href="/">Culture</a></li>
+                    <li><a href="/">Opinion</a></li>
+                    <li><a href="/">Investigations</a></li>
+                    <li><a href="/">Science</a></li>
+                    <li><a href="/">Health</a></li>
+                  </ul>
+                </section>
+              </div>
+            </div>
+          </li>
+
+          <li><a href="/">Podcasts</a></li>
+          <li><a href="/">Newsletter</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- <header class="header__primary">
     <a class="logo" href="/">
       <img src="https://i.univbkstr.com/img/logos/ubsLogo.webp" alt="">
       <span class="sr-only">University Book Store</span>
@@ -71,7 +160,7 @@
         </li>
       </ul>
     </div>
-  </header>
+  </header> -->
 
   <main class="content-grid flow">
     <h2>Typography</h2>
@@ -124,10 +213,53 @@
 
     <!-- <img class='full-width' src="https://unsplash.it/1600/400" alt=""> -->
   </main>
+  <div class="marquee-container">
+    <div class="marquee-control-wrapper">
+      <button id="marquee-play-pause" type="button" class="marquee-control" aria-label="Play scrolling content"
+        aria-pressed="true">
+
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
+          <path fill-rule="evenodd"
+            d="M4.5 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.347c1.295.712 1.295 2.573 0 3.286L7.28 19.99c-1.25.687-2.779-.217-2.779-1.643V5.653Z"
+            clip-rule="evenodd" />
+        </svg>
+
+      </button>
+    </div>
+    <div class="marquee-content fadeout-horizontal">
+      <div class="marquee-content-track" style="animation-play-state: paused;">
+        <a href="https://www.uwbookstore.com/StoreAbout">
+          Born in Madison.<br> Built for Badgers.<br> Giving Back with Every
+          Purchase.<sup>*</sup>&nbsp;&nbsp;<span aria-hidden="true">&gt;&gt;&gt;</span>
+          <img src="https://i.univbkstr.com/img/misc/wi-outline.png" alt="" width="20" height="20">
+        </a>
+
+        <a href="https://www.uwbookstore.com/StoreAbout" aria-hidden="true" class="clone" tabindex="-1">
+          Born in Madison.<br> Built for Badgers.<br> Giving Back with Every
+          Purchase.<sup>*</sup>&nbsp;&nbsp;<span>&gt;&gt;&gt;</span>
+          <img src="https://i.univbkstr.com/img/misc/wi-outline.png" alt="" width="20" height="20">
+        </a>
+
+        <a href="https://www.uwbookstore.com/StoreAbout" aria-hidden="true" class="clone" tabindex="-1">
+          Born in Madison.<br> Built for Badgers.<br> Giving Back with Every
+          Purchase.<sup>*</sup>&nbsp;&nbsp;<span>&gt;&gt;&gt;</span>
+          <img src="https://i.univbkstr.com/img/misc/wi-outline.png" alt="" width="20" height="20">
+        </a>
+
+        <a href="https://www.uwbookstore.com/StoreAbout" aria-hidden="true" class="clone" tabindex="-1">
+          Born in Madison.<br> Built for Badgers.<br> Giving Back with Every
+          Purchase.<sup>*</sup>&nbsp;&nbsp;<span>&gt;&gt;&gt;</span>
+          <img src="https://i.univbkstr.com/img/misc/wi-outline.png" alt="" width="20" height="20">
+        </a>
+
+      </div>
+    </div>
+  </div>
 
   <footer class="footer">
     <p>&copy; Copyright 2026</p>
   </footer>
+  <script src="src/app.js"></script>
 </body>
 
 </html>

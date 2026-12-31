@@ -62,3 +62,62 @@ if (typeof Storage !== 'undefined') {
     toggleMarquee();
   });
 }
+
+// Mega Menu - Primary Navigation
+const menuToggle = document.querySelector('.menu-toggle');
+const primaryNav = document.querySelector('.primary-nav');
+const megaItems = document.querySelectorAll('.has-mega');
+
+function closeAllMegaMenus() {
+  megaItems.forEach((item) => {
+    const button = item.querySelector('.nav-button');
+
+    item.classList.remove('is-open');
+    button.setAttribute('aria-expanded', 'false');
+  });
+}
+
+function closeMobileMenu() {
+  primaryNav.classList.remove('is-open');
+  menuToggle.setAttribute('aria-expanded', 'false');
+}
+
+menuToggle.addEventListener('click', () => {
+  const isOpen = primaryNav.classList.toggle('is-open');
+
+  menuToggle.setAttribute('aria-expanded', String(isOpen));
+
+  if (!isOpen) {
+    closeAllMegaMenus();
+  }
+});
+
+megaItems.forEach((item) => {
+  const button = item.querySelector('.nav-button');
+
+  button.addEventListener('click', () => {
+    const isOpen = item.classList.contains('is-open');
+
+    closeAllMegaMenus();
+
+    item.classList.toggle('is-open', !isOpen);
+    button.setAttribute('aria-expanded', String(!isOpen));
+  });
+});
+
+document.addEventListener('click', (event) => {
+  const clickedInsideNav = event.target.closest('.site-header');
+
+  if (!clickedInsideNav) {
+    closeAllMegaMenus();
+    closeMobileMenu();
+  }
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    closeAllMegaMenus();
+    closeMobileMenu();
+    menuToggle.focus();
+  }
+});
