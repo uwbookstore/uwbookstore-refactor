@@ -104,6 +104,23 @@
     }
 
     &-content-track {
+      display: flex;
+      gap: rem(48);
+      padding-inline-start: rem(48);
+      inline-size: max-content;
+
+      svg,
+      img {
+        display: inline;
+        block-size: rem(20);
+        aspect-ratio: 1;
+        margin-inline-start: rem(40);
+      }
+
+      a.clone {
+        display: block;
+      }
+
       @media (prefers-reduced-motion: no-preference) {
         animation: marquee-move-text 15s linear infinite;
       }

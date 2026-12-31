@@ -20,7 +20,8 @@
       place-content: center;
       text-align: center;
       padding-block: rem(60);
-      background: hsl(from var(--clr-primary) h s 93%);
+      background: hsl(from var(--clr-primary) h s 95%);
+      color: hsl(from var(--clr-primary) h s 17%);
       text-wrap: balance;
 
       h2 {
@@ -39,10 +40,19 @@
       // TODO: Move btn styling to button component
       .btn {
         color: currentColor;
-        border-bottom-color: #000;
+        border-bottom-color: currentColor;
         max-inline-size: fit-content;
         margin-inline: auto;
         border-radius: 0;
+        padding-inline: 0;
+        opacity: 0.7;
+
+        &:hover,
+        &:focus-visible {
+          opacity: 1;
+          color: currentColor;
+          border-bottom-color: currentColor;
+        }
       }
     }
 

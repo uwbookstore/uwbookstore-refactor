@@ -146,6 +146,7 @@ dist
 js/test.js
 **/.DS_Store
 
-/svg
-/css
-/js
+# /svg
+# /css
+# /js
+# /img

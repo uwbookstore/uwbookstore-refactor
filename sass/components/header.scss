@@ -22,6 +22,10 @@
     gap: rem(15);
   }
 
+  li a {
+    color: var(--clr-white);
+  }
+
   i.fa {
     font-size: rem(24);
   }
