@@ -18,7 +18,7 @@
   --clr-black: #000;
 
   --clr-primary: #c5050c;
-  --clr-secondary: #777777;
+  --clr-secondary: #666666;
   --clr-off-white: #fefefe;
   --clr-disabled: #727272;
   --clr-primary-rgb: 197, 5, 12;
@@ -26,6 +26,69 @@
   --ikea-blue: #1967b2;
   --clr-apl-silver: #c0c0c0; // Apple Silver
   --clr-nav-hover: #ac040a;
+
+  // Grays
+  --bs-gray-025: color-mix(
+    in oklch,
+    var(--clr-white) 94%,
+    oklch(60% 0.02 245deg)
+  );
+  --clr-gray-050: color-mix(
+    in oklch,
+    var(--clr-white) 90%,
+    oklch(60% 0.02 245deg)
+  );
+  --clr-gray-100: color-mix(
+    in oklch,
+    var(--clr-white) 80%,
+    oklch(60% 0.02 245deg)
+  );
+  --clr-gray-200: color-mix(
+    in oklch,
+    var(--clr-white) 60%,
+    oklch(60% 0.02 245deg)
+  );
+  --clr-gray-300: color-mix(
+    in oklch,
+    var(--clr-white) 40%,
+    oklch(60% 0.02 245deg)
+  );
+  --clr-gray-400: color-mix(
+    in oklch,
+    var(--clr-white) 20%,
+    oklch(60% 0.02 245deg)
+  );
+  --clr-gray-500: oklch(60% 0.02 245deg);
+  --clr-gray-600: color-mix(
+    in oklch,
+    var(--clr-black) 16%,
+    oklch(60% 0.02 245deg)
+  );
+  --clr-gray-700: color-mix(
+    in oklch,
+    var(--clr-black) 32%,
+    oklch(60% 0.02 245deg)
+  );
+  --clr-gray-800: color-mix(
+    in oklch,
+    var(--clr-black) 48%,
+    oklch(60% 0.02 245deg)
+  );
+  --clr-gray-900: color-mix(
+    in oklch,
+    var(--clr-black) 64%,
+    oklch(60% 0.02 245deg)
+  );
+  --clr-gray-950: color-mix(
+    in oklch,
+    var(--clr-black) 70%,
+    oklch(60% 0.02 245deg)
+  );
+  --clr-gray-975: color-mix(
+    in oklch,
+    var(--clr-black) 76%,
+    oklch(60% 0.02 245deg)
+  );
 
   // Footer gradient
   --clr-gradient-end: #9a060a;

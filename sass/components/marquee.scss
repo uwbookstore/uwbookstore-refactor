@@ -3,7 +3,7 @@
 .marquee {
   &-container {
     position: relative;
-    background: lightgray;
+    background: var(--clr-gray-200);
     padding: rem(10);
     text-decoration: none;
     color: #343a40;
